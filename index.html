@@ -75,7 +75,7 @@
                 </div>
                 <div class="min-w-0">
                     <h1 class="text-base sm:text-xl font-black tracking-tight leading-tight truncate">日向坂46・けやき坂46 セットリストメーカー</h1>
-                    <p class="text-[11px] sm:text-xs text-sky-100 font-medium truncate">全<span class="song-total">173</span>曲収録・リリース順・0曲目〜EN・画像保存＆共有</p>
+                    <p class="text-[11px] sm:text-xs text-sky-100 font-medium truncate">全<span class="song-total">173</span>曲収録・リリース順・画像保存＆共有</p>
                 </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
@@ -105,7 +105,6 @@
                 <div class="bg-sky-50/70 rounded-xl p-3 border border-sky-100 flex items-center justify-between gap-2">
                     <div>
                         <span class="block text-xs font-bold text-slate-700">本編の曲数（0曲目を除く）</span>
-                        <span class="text-[11px] text-slate-500">0曲目 ＋ 1〜<span id="mainCountSubText">15</span>曲目</span>
                     </div>
                     <div class="flex items-center gap-1.5">
                         <button type="button" onclick="changeMainCount(-1)" class="w-9 h-9 rounded-xl bg-white border border-sky-200 text-sky-600 font-bold text-lg hover:bg-sky-100 active:scale-95 transition flex items-center justify-center shadow-2xs">−</button>
@@ -122,7 +121,6 @@
                 <div class="bg-amber-50/60 rounded-xl p-3 border border-amber-100 flex items-center justify-between gap-2">
                     <div>
                         <span class="block text-xs font-bold text-slate-700">アンコール曲数（EN）</span>
-                        <span class="text-[11px] text-slate-500">EN1, EN2... の表記</span>
                     </div>
                     <div class="flex items-center gap-1.5">
                         <button type="button" onclick="changeEncoreCount(-1)" class="w-9 h-9 rounded-xl bg-white border border-amber-200 text-amber-600 font-bold text-lg hover:bg-amber-100 active:scale-95 transition flex items-center justify-center shadow-2xs">−</button>
@@ -157,7 +155,7 @@
             <div class="mb-6">
                 <div class="flex items-center gap-2 mb-2.5">
                     <span class="w-2 h-5 rounded-full bg-skyhinata-400 inline-block"></span>
-                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-sky-700">MAIN SET（本編：0曲目スタート）</h3>
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-sky-700">MAIN SET</h3>
                 </div>
                 <div id="mainSetlistContainer" class="space-y-2">
                     <!-- JSで動的に描画 -->
@@ -168,18 +166,14 @@
             <div id="encoreSection">
                 <div class="flex items-center gap-2 mb-2.5 pt-2 border-t border-dashed border-slate-300">
                     <span class="w-2 h-5 rounded-full bg-amber-400 inline-block"></span>
-                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-600">ENCORE（アンコール）</h3>
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-600">ENCORE</h3>
                 </div>
                 <div id="encoreSetlistContainer" class="space-y-2">
                     <!-- JSで動的に描画 -->
                 </div>
             </div>
 
-            <!-- フッタークレジット -->
-            <div class="mt-6 pt-3 border-t border-slate-200/80 flex items-center justify-between text-[11px] text-slate-500 font-medium">
-                <span>#日向坂46 #けやき坂46 #セトリメーカー</span>
-                <span>0曲目〜EN対応</span>
-            </div>
+            <!-- フッタークレジットは表示しない -->
         </section>
 
         <!-- 画像保存・各種SNS共有・アプリリンク共有パネル -->
@@ -791,7 +785,8 @@
         // 全体再描画
         function renderAll() {
             document.getElementById('mainCountInput').value = state.mainSongCount;
-            document.getElementById('mainCountSubText').textContent = state.mainSongCount;
+            const mainSub = document.getElementById('mainCountSubText');
+            if (mainSub) mainSub.textContent = state.mainSongCount;
             document.getElementById('encoreCountInput').value = state.encoreCount;
 
             document.getElementById('summaryBadge').textContent =
@@ -986,7 +981,7 @@
             ctx.fill();
             ctx.fillStyle = '#0369a1';
             ctx.font = '800 13px "Inter", "Noto Sans JP", sans-serif';
-            ctx.fillText('MAIN SET（本編：0曲目スタート）', padX + 14, curY + 14);
+            ctx.fillText('MAIN SET', padX + 14, curY + 14);
             curY += 28;
 
             state.mainTracks.forEach((t, i) => {
@@ -1000,7 +995,7 @@
                 ctx.fill();
                 ctx.fillStyle = '#b45309';
                 ctx.font = '800 13px "Inter", "Noto Sans JP", sans-serif';
-                ctx.fillText('ENCORE（アンコール）', padX + 14, curY + 14);
+                ctx.fillText('ENCORE', padX + 14, curY + 14);
                 curY += 28;
 
                 state.encoreTracks.forEach((t, i) => {
@@ -1009,18 +1004,6 @@
             }
 
             curY += 10;
-            ctx.strokeStyle = '#e2e8f0';
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(padX, curY);
-            ctx.lineTo(width - padX, curY);
-            ctx.stroke();
-
-            curY += 20;
-            ctx.fillStyle = '#64748b';
-            ctx.font = '600 12px "Inter", "Noto Sans JP", sans-serif';
-            ctx.fillText('#日向坂46 #けやき坂46 #セトリメーカー', padX, curY);
-
             return canvas;
         }
 
@@ -1145,8 +1128,6 @@
                 });
             }
 
-            lines.push('');
-            lines.push('#日向坂46 #けやき坂46 #セトリメーカー');
             return lines.join('\n');
         }
 
