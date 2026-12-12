@@ -75,7 +75,7 @@
                 </div>
                 <div class="min-w-0">
                     <h1 class="text-base sm:text-xl font-black tracking-tight leading-tight truncate">日向坂46・けやき坂46 セットリストメーカー</h1>
-                    <p class="text-[11px] sm:text-xs text-sky-100 font-medium truncate">全170曲収録・リリース順・0曲目〜EN・画像保存＆共有</p>
+                    <p class="text-[11px] sm:text-xs text-sky-100 font-medium truncate">全<span class="song-total">173</span>曲収録・リリース順・0曲目〜EN・画像保存＆共有</p>
                 </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
@@ -346,7 +346,7 @@
             <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-sky-50/80">
                 <div>
                     <span id="modalSlotBadge" class="inline-block px-2.5 py-0.5 rounded-lg bg-skyhinata-500 text-white text-xs font-black mb-0.5">0曲目</span>
-                    <h3 class="text-base sm:text-lg font-black text-slate-800">楽曲を選択（リリース順・全170曲）</h3>
+                    <h3 class="text-base sm:text-lg font-black text-slate-800">楽曲を選択（リリース順・全<span class="song-total">173</span>曲）</h3>
                 </div>
                 <button type="button" onclick="closeSongPicker()" class="w-9 h-9 rounded-full bg-white hover:bg-slate-200 text-slate-600 flex items-center justify-center transition shadow-2xs">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -434,7 +434,7 @@
 
     <script>
         /**
-         * 全170曲（先頭Overture + けやき坂46全31曲 + 日向坂46全138曲）を一字一句そのままの表記・順番で収録
+         * 全173曲（先頭Overture + けやき坂46全31曲 + 日向坂46全141曲）を一字一句そのままの表記・順番で収録
          */
         const SONG_DATABASE = [
             // === 最上部: Overture ===
@@ -1665,6 +1665,9 @@
             renderAll();
             showToast('おまかせランダムセトリを生成しました！');
         }
+
+        // 曲数表示をDBの実数に合わせる
+        document.querySelectorAll('.song-total').forEach(el => { el.textContent = SONG_DATABASE.length; });
 
         // 汎用クリップボードコピー
         function copyPlainText(textToCopy, successMsg) {
